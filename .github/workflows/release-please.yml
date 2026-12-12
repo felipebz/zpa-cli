@@ -75,8 +75,10 @@ jobs:
               exit 1
             }
             RELEASE_SHA=$(git rev-parse "refs/tags/${RELEASE_TAG}^{commit}")
-            [[ $(git log -1 --format=%s HEAD) == "chore(main): release ${RELEASE_TAG}" ]] || {
-              printf 'Tag %s is not a Release Please release commit\n' "${RELEASE_TAG}" >&2
+            # Release Please tags the commit that merged its pull request, so the manifest names the release.
+            manifest_version=$(git show HEAD:.release-please-manifest.json | jq -r '.["."] // empty')
+            [[ ${manifest_version} == "${RELEASE_TAG}" ]] || {
+              printf 'Tag %s is not a Release Please release commit: its manifest gives version %s\n' "${RELEASE_TAG}" "${manifest_version:-none}" >&2
               exit 1
             }
             git merge-base --is-ancestor HEAD origin/main || {
