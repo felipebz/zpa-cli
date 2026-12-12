@@ -45,7 +45,7 @@ tasks.test {
 
 // Database-backed tests: never part of `check`/`build`. They start an Oracle container (Testcontainers) or use the
 // database named by ZPA_ORACLE_* environment variables (see README.md).
-val oracleIntegrationTest by sourceSets.creating {
+val oracleIntegrationTest = sourceSets.create("oracleIntegrationTest") {
     compileClasspath += sourceSets.main.get().output + configurations.testRuntimeClasspath.get()
     runtimeClasspath += output + compileClasspath
 }
