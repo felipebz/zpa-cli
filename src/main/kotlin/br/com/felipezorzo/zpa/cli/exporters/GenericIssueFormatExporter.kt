@@ -46,7 +46,7 @@ class GenericIssueFormatExporter(private val outputFile: String) : IssueExporter
 
             val activeRule = issue.check.activeRule as CliActiveRule
             val ruleId = activeRule.ruleKey.toString()
-            rules.getOrPut(ruleId) { describe(ruleId, activeRule) }
+            val _ = rules.getOrPut(ruleId) { describe(ruleId, activeRule) }
 
             genericIssues += Issue(
                 ruleId = ruleId,
