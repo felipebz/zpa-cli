@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Rules and the parser
+    url: https://github.com/felipebz/zpa/issues/new/choose
+    about: A false positive, a new rule, or code the parser rejects belongs in ZPA.
+  - name: Questions
+    url: https://github.com/felipebz/zpa/discussions
+    about: How to use ZPA and zpa-cli, configuration, and anything that is not a bug.
+  - name: Documentation
+    url: https://zpa.felipebz.com/docs/cli/
+    about: Options, configuration, output formats and custom rule plugins.

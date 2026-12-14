@@ -1,0 +1,20 @@
+name: Feature request
+description: An option, an output format, or a way to run the analysis that zpa-cli does not support.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A new rule or a change to a rule belongs in [ZPA](https://github.com/felipebz/zpa/issues/new/choose).
+  - type: textarea
+    id: description
+    attributes:
+      label: What you want
+      description: The task, and how zpa-cli should support it.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How you do it today
+      description: With zpa-cli, other tools, or by hand, and what is missing.

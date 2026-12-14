@@ -1,0 +1,51 @@
+name: Bug report
+description: zpa-cli fails, loads a plugin wrongly, or writes a wrong report.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste proprietary code: reduce the problem to a small example with invented names (`SHOP`,
+        `pack_orders`, `save_line`). A rule that reports where it should not, or misses an issue, belongs in
+        [ZPA](https://github.com/felipebz/zpa/issues/new/choose).
+  - type: input
+    id: version
+    attributes:
+      label: zpa-cli version
+      description: The release, the image tag, or the commit.
+      placeholder: v2.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: The full command line, and the configuration file if you used --config.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: A small PL/SQL or SQL example, with invented names, that shows the problem.
+      render: sql
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: The output, the error, or the stack trace.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system and Java version, or the container runtime. Custom rule plugins you load, if any.
+      placeholder: Windows 11, JDK 21
