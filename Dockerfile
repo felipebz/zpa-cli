@@ -1,4 +1,4 @@
-FROM bellsoft/liberica-runtime-container:jre-25.0.5.1-slim-musl@sha256:d327e335e66acb59d84912fe34887523838e19971c19022204e07aafc28a5421
+FROM bellsoft/liberica-runtime-container:jre-25.0.5.1-slim-musl@sha256:73f0bda946f09fc0a5247e114814dfc125751799144ab51fbd75a6dde4842221
 
 RUN addgroup -S -g 1001 zpa-cli \
  && adduser -S -D -u 1001 -G zpa-cli -h /home/zpa-cli zpa-cli
