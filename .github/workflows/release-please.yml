@@ -240,7 +240,7 @@ jobs:
         run: bash "${GITHUB_WORKSPACE}/.github/scripts/run-demo.sh" "${{ env.IMAGE_NAME }}@${{ steps.build_image.outputs.digest }}" "${GITHUB_WORKSPACE}/utplsql"
 
       - name: Analyze with SonarCloud
-        uses: sonarsource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8
+        uses: sonarsource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9
         with:
           projectBaseDir: utplsql
           args: >
